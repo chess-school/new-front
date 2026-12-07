@@ -346,7 +346,7 @@ const SidebarContent: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) =
           <Stack direction="row" alignItems="center" spacing={1}>
             <Stack
               component={RouterLink}
-              to={user.uuid ? `/profile/${user.uuid}` : '/profile'}
+              to={user.uuid ? `/profile/${user.uuid}` : '/schedule'}
               onClick={onNavigate}
               direction="row"
               alignItems="center"

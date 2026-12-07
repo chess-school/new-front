@@ -12,6 +12,7 @@ import { useSiteSettings } from '@/features/site/SiteSettingsContext';
 import { SEOHead } from '@/shared/components/seo/SEOHead';
 import { buildTheme } from '@/theme/theme';
 import { TrialRequestForm } from '@/features/leads/TrialRequestForm';
+import { useAuth } from '@/context/AuthContext';
 
 const DEFAULT_ACCENT = '#2B50E0';
 // Публичный сайт клуба использует ТЕМУ БРЕНДА, выбранную владельцем (светлая по умолчанию),
@@ -37,6 +38,7 @@ const onAccent = (hex: string) => {
 export const ClubSitePage = ({ slug: slugProp }: { slug?: string } = {}) => {
   // slug берём из пропа (рендер на корне поддомена <slug>.chess.motorcycles) либо из URL /c/:slug.
   const { slug: slugParam = '', page = 'home' } = useParams();
+  const { user } = useAuth();
   const slug = slugProp || slugParam;
   const { t } = useTranslation();
   const settings = useSiteSettings();
@@ -99,7 +101,8 @@ export const ClubSitePage = ({ slug: slugProp }: { slug?: string } = {}) => {
   const enterClub = () => {
     try { localStorage.setItem('debiut.activeClub', club._id); } catch { /* ignore */ }
     useClubStore.getState().reset();
-    navigate(membership?.role === 'student' ? '/profile' : '/club');
+    // Роута /profile без uuid нет (404) — ученика ведём в его профиль, а без uuid — в расписание.
+    navigate(membership?.role === 'student' ? (user?.uuid ? `/profile/${user.uuid}` : '/schedule') : '/club');
   };
 
   return (
