@@ -1,5 +1,7 @@
 import api from '@/api';
 
+export type ContactChannel = 'telegram' | 'whatsapp' | 'phone' | 'email';
+
 export type LeadStatus = 'new' | 'contacted' | 'trial_scheduled' | 'trial_done' | 'converted' | 'lost';
 
 export interface Lead {
@@ -13,6 +15,8 @@ export interface Lead {
   level?: string;
   format?: string;
   preferredTime?: string;
+  contactChannel?: ContactChannel | '';
+  offerKind?: string;
   coach?: string | null;
   status: LeadStatus;
   note?: string;
@@ -27,6 +31,7 @@ export interface TrialRequestInput {
   level?: string;
   format?: string;
   preferredTime?: string;
+  contactChannel?: ContactChannel;
   coachUuid?: string;
   consent: boolean;
   pagePath?: string;

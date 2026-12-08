@@ -9,8 +9,9 @@ import { PageContainer } from '@/shared/components/ui/PageHeader';
 import { SEOHead } from '@/shared/components/seo/SEOHead';
 import { useClubStore } from '@/features/clubs/clubStore';
 import {
-  fetchAdminSiteSettings, saveSiteSettings, SiteFact, SiteSettingsInput,
+  fetchAdminSiteSettings, saveSiteSettings, SiteFact, SiteSettingsInput, SiteOfferKind,
 } from '@/features/site/siteApi';
+import { offerCta } from '@/features/leads/offer';
 import { MediaPickerDialog } from '@/features/site/MediaPickerDialog';
 import PhotoLibraryRoundedIcon from '@mui/icons-material/PhotoLibraryRounded';
 
@@ -31,6 +32,7 @@ type FormState = {
   facts: SiteFact[];
   footerText: string; legalName: string;
   facebook: string; instagram: string; twitter: string; youtube: string; telegram: string;
+  offerKind: SiteOfferKind; discountPercent: string; offerNote: string;
 };
 
 const EMPTY: FormState = {
@@ -40,6 +42,7 @@ const EMPTY: FormState = {
   facts: [{ value: '', label: '' }, { value: '', label: '' }, { value: '', label: '' }],
   footerText: '', legalName: '',
   facebook: '', instagram: '', twitter: '', youtube: '', telegram: '',
+  offerKind: 'none', discountPercent: '50', offerNote: '',
 };
 
 export const ClubSettingsPage = () => {
@@ -84,6 +87,9 @@ export const ClubSettingsPage = () => {
           twitter: s?.socials?.twitter ?? '',
           youtube: s?.socials?.youtube ?? '',
           telegram: s?.socials?.telegram ?? '',
+          offerKind: s?.offer?.kind ?? 'none',
+          discountPercent: String(s?.offer?.discountPercent ?? 50),
+          offerNote: s?.offer?.note ?? '',
         });
       })
       .catch(() => { /* интерцептор покажет ошибку */ })
@@ -118,6 +124,11 @@ export const ClubSettingsPage = () => {
       socials: {
         facebook: form.facebook, instagram: form.instagram, twitter: form.twitter,
         youtube: form.youtube, telegram: form.telegram,
+      },
+      offer: {
+        kind: form.offerKind,
+        ...(form.offerKind === 'discount' ? { discountPercent: Number(form.discountPercent) || 50 } : {}),
+        note: form.offerNote,
       },
     };
     try {
@@ -202,6 +213,41 @@ export const ClubSettingsPage = () => {
                   <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: 'block' }}>
                     {t('clubSettings.themeHelp', 'Applies to your public club site for all visitors.')}
                   </Typography>
+                </Box>
+              </Stack>
+            </Paper>
+
+            <Paper sx={cardSx}>
+              <Typography variant="h6" sx={{ mb: 0.5 }}>{t('clubSettings.offer', 'Offer for newcomers')}</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                {t('clubSettings.offerHelp', 'What you offer people who find your site. It sets the sign-up button text and the request form title.')}
+              </Typography>
+              <Stack spacing={2}>
+                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                  {([
+                    ['none', t('clubSettings.offerNone', 'Just sign-up')],
+                    ['free_trial', t('clubSettings.offerFreeTrial', 'Free trial lesson')],
+                    ['discount', t('clubSettings.offerDiscount', 'Discount on the first lesson')],
+                    ['consultation', t('clubSettings.offerConsultation', 'Consultation')],
+                  ] as Array<[SiteOfferKind, string]>).map(([k, label]) => (
+                    <Button key={k} size="small" onClick={() => set('offerKind', k)}
+                      variant={form.offerKind === k ? 'contained' : 'outlined'} sx={{ borderRadius: 2 }}>{label}</Button>
+                  ))}
+                </Stack>
+                {form.offerKind === 'discount' && (
+                  <TextField label={t('clubSettings.discountPercent', 'Discount, %')} type="number" value={form.discountPercent}
+                    onChange={(e) => set('discountPercent', e.target.value)} sx={{ width: 160 }} inputProps={{ min: 1, max: 100 }} />
+                )}
+                <TextField label={t('clubSettings.offerNote', 'Short note under the button (optional)')} value={form.offerNote}
+                  onChange={(e) => set('offerNote', e.target.value)} fullWidth inputProps={{ maxLength: 160 }}
+                  placeholder={t('clubSettings.offerNotePh', 'e.g. 45 minutes, for kids from 5 years old')} />
+                <Box>
+                  <Typography variant="caption" color="text.secondary">{t('clubSettings.offerPreview', 'Button on your site:')}</Typography>
+                  <Box sx={{ mt: 0.5 }}>
+                    <Button variant="contained" disableRipple sx={{ bgcolor: accent, color: ink, borderRadius: 2.5, pointerEvents: 'none' }}>
+                      {offerCta({ kind: form.offerKind, discountPercent: Number(form.discountPercent) || 50 }, t)}
+                    </Button>
+                  </Box>
                 </Box>
               </Stack>
             </Paper>

@@ -105,11 +105,13 @@ export const CoachProfilePage = () => {
             size="large"
             sx={{ mt: 4, px: 4, py: 1.5, borderRadius: 3, bgcolor: accent, '&:hover': { bgcolor: accent, filter: 'brightness(0.95)' } }}
           >
-            {t('coachProfile.bookTrial', { name: coach.name, defaultValue: 'Book a trial with {{name}}' })}
+            {settings.offer?.kind === 'free_trial'
+              ? t('coachProfile.bookTrial', { name: coach.name, defaultValue: 'Book a trial with {{name}}' })
+              : t('coachProfile.signUp', { name: coach.name, defaultValue: 'Sign up with {{name}}' })}
           </Button>
         </Box>
       </Box>
-      <TrialRequestForm open={trialOpen} onClose={() => setTrialOpen(false)} slug={club.slug} coachUuid={coach.uuid} coachName={coach.name} />
+      <TrialRequestForm open={trialOpen} onClose={() => setTrialOpen(false)} slug={club.slug} coachUuid={coach.uuid} coachName={coach.name} offer={settings.offer} />
     </ThemeProvider>
   );
 };

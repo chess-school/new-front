@@ -1633,5 +1633,57 @@
       "failed": "Generowanie nie powiodło się. Spróbuj z większą ilością tekstu.",
       "needInput": "Najpierw dodaj tekst, dokument lub link."
     }
+  },
+  "offer": {
+    "cta": {
+      "freeTrial": "Bezpłatna lekcja próbna",
+      "discount": "Pierwsza lekcja −{{percent}}%",
+      "consultation": "Umów konsultację",
+      "signUp": "Zapisz się"
+    },
+    "title": {
+      "freeTrial": "Zapis na bezpłatną lekcję próbną",
+      "discount": "Zapis — pierwsza lekcja −{{percent}}%",
+      "consultation": "Zapis na konsultację",
+      "signUp": "Zapis na zajęcia",
+      "freeTrialCoach": "Bezpłatna lekcja próbna z {{name}}",
+      "signUpCoach": "Zapis do {{name}}"
+    }
+  },
+  "trial": {
+    "self": "Dla mnie",
+    "child": "Dla dziecka",
+    "name": "Imię",
+    "childAge": "Wiek dziecka",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "phoneMessenger": "Numer telefonu w {{channel}}",
+    "channel": "Jak najlepiej się z Tobą skontaktować?",
+    "channelPhone": "Telefon",
+    "channelEmail": "E-mail",
+    "level": "Poziom",
+    "levelAny": "—",
+    "levelNew": "Jeszcze nie gra",
+    "levelRules": "Zna zasady",
+    "levelTourn": "Gra w turniejach",
+    "format": "Forma",
+    "formatAny": "—",
+    "offline": "Stacjonarnie",
+    "online": "Online",
+    "preferredTime": "Dogodny termin (opcjonalnie)",
+    "consent": "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu kontaktu ze strony klubu.",
+    "errName": "Podaj imię.",
+    "errPhone": "Podaj numer telefonu, aby klub mógł się z Tobą skontaktować.",
+    "errEmail": "Podaj e-mail, aby klub mógł się z Tobą skontaktować.",
+    "errConsent": "Wymagana jest zgoda na przetwarzanie danych.",
+    "errGeneric": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.",
+    "thanksTitle": "Dziękujemy!",
+    "thanksVia": "Klub skontaktuje się z Tobą przez {{channel}} w ciągu doby.",
+    "sending": "Wysyłanie…",
+    "send": "Wyślij"
+  },
+  "coachProfile": {
+    "bookTrial": "Lekcja próbna z {{name}}",
+    "signUp": "Zapisz się do {{name}}"
   }
 }

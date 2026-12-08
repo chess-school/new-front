@@ -3,6 +3,9 @@ import api from '@/api';
 export interface SiteFact { value: string; label: string }
 export interface SiteLink { label: string; url: string }
 export interface SiteMenuItem { key: string; label: string; path: string }
+/** Предложение клуба новичкам: от него зависит текст кнопки записи и заголовок формы. */
+export type SiteOfferKind = 'none' | 'free_trial' | 'discount' | 'consultation';
+export interface SiteOffer { kind: SiteOfferKind; discountPercent?: number; note?: string }
 
 /** Публичные настройки сайта активного клуба (или платформенные дефолты debiut). */
 export interface SiteSettings {
@@ -25,6 +28,7 @@ export interface SiteSettings {
   socials: Partial<Record<'facebook' | 'instagram' | 'twitter' | 'youtube' | 'telegram', string>>;
   menu: SiteMenuItem[];
   theme: { mode: 'light' | 'dark' };
+  offer?: SiteOffer;
 }
 
 /** Нейтральные дефолты платформы — пока бэк не ответил (и как fallback при ошибке). */
@@ -42,6 +46,7 @@ export const PLATFORM_SITE: SiteSettings = {
   socials: {},
   menu: [],
   theme: { mode: 'light' },
+  offer: { kind: 'none' },
 };
 
 /** Загрузить настройки сайта. slug — для публичного сайта клуба /c/<slug> и окна входа /login?club=<slug>.
@@ -61,6 +66,7 @@ export interface SiteSettingsInput {
   footer?: { text?: string; legalName?: string };
   socials?: Partial<Record<'facebook' | 'instagram' | 'twitter' | 'youtube' | 'telegram', string>>;
   theme?: { mode?: 'light' | 'dark' };
+  offer?: SiteOffer;
 }
 
 export interface AdminSiteData {

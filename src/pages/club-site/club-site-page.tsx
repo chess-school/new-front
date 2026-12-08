@@ -12,6 +12,7 @@ import { useSiteSettings } from '@/features/site/SiteSettingsContext';
 import { SEOHead } from '@/shared/components/seo/SEOHead';
 import { buildTheme } from '@/theme/theme';
 import { TrialRequestForm } from '@/features/leads/TrialRequestForm';
+import { offerCta } from '@/features/leads/offer';
 import { useAuth } from '@/context/AuthContext';
 
 const DEFAULT_ACCENT = '#2B50E0';
@@ -141,7 +142,7 @@ export const ClubSitePage = ({ slug: slugProp }: { slug?: string } = {}) => {
           ) : (
             <Stack direction="row" spacing={1}>
               <Button component={RouterLink} to="/login" color="inherit" sx={{ color: 'text.primary', fontWeight: 600, display: { xs: 'none', sm: 'inline-flex' } }}>{t('clubSite.login', 'Log in')}</Button>
-              <Button onClick={() => setTrialOpen(true)} variant="contained" sx={{ bgcolor: accent, color: ink, borderRadius: 2.5, '&:hover': { bgcolor: accent, filter: 'brightness(0.95)' } }}>{t('clubSite.bookTrial', 'Book a trial')}</Button>
+              <Button onClick={() => setTrialOpen(true)} variant="contained" sx={{ bgcolor: accent, color: ink, borderRadius: 2.5, '&:hover': { bgcolor: accent, filter: 'brightness(0.95)' } }}>{offerCta(settings.offer, t)}</Button>
             </Stack>
           )}
         </Box>
@@ -203,7 +204,7 @@ export const ClubSitePage = ({ slug: slugProp }: { slug?: string } = {}) => {
               </Button>
             ) : (
               <Button size="large" onClick={() => setTrialOpen(true)} endIcon={<ArrowForwardRoundedIcon />} variant="contained" sx={{ bgcolor: accent, color: ink, px: 4, py: 1.5, borderRadius: 3, '&:hover': { bgcolor: accent, filter: 'brightness(0.95)' } }}>
-                {t('clubSite.bookTrial', 'Book a trial')}
+                {offerCta(settings.offer, t)}
               </Button>
             )}
             {/* Вторичный CTA: знакомство с тренерами, иначе — вступление в клуб (регистрация). */}
@@ -217,6 +218,9 @@ export const ClubSitePage = ({ slug: slugProp }: { slug?: string } = {}) => {
               </Button>
             )}
           </Stack>
+          {!membership && settings.offer?.note && (
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{settings.offer.note}</Typography>
+          )}
 
           {/* Факты клуба — только ненулевые */}
           {heroFacts.length > 0 && (
@@ -285,7 +289,7 @@ export const ClubSitePage = ({ slug: slugProp }: { slug?: string } = {}) => {
         </Box>
       </Box>
 
-      <TrialRequestForm open={trialOpen} onClose={() => setTrialOpen(false)} slug={club.slug} />
+      <TrialRequestForm open={trialOpen} onClose={() => setTrialOpen(false)} slug={club.slug} offer={settings.offer} />
     </Box>
     </ThemeProvider>
   );

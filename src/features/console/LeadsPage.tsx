@@ -20,6 +20,17 @@ const FORMAT_I18N: Record<string, [string, string]> = {
   offline: ['trial.offline', 'In person'],
   online: ['trial.online', 'Online'],
 };
+const CHANNEL_LABEL: Record<string, [string, string]> = {
+  telegram: ['leads.channel.telegram', 'Telegram'],
+  whatsapp: ['leads.channel.whatsapp', 'WhatsApp'],
+  phone: ['leads.channel.phone', 'Call'],
+  email: ['leads.channel.email', 'Email'],
+};
+const OFFER_LABEL: Record<string, [string, string]> = {
+  free_trial: ['leads.offer.freeTrial', 'free trial'],
+  discount: ['leads.offer.discount', 'discount'],
+  consultation: ['leads.offer.consultation', 'consultation'],
+};
 const statusColor = (s: LeadStatus): 'default' | 'info' | 'warning' | 'success' | 'error' =>
   s === 'new' ? 'info' : s === 'converted' ? 'success' : s === 'lost' ? 'error' : 'warning';
 
@@ -89,9 +100,18 @@ export default function LeadsPage() {
                       <Typography variant="body2" sx={{ fontWeight: 600 }}>{l.name}</Typography>
                       {l.who === 'child' && <Chip size="small" label={l.childAge ? t('leads.childAge', { age: l.childAge, defaultValue: 'child, {{age}}' }) : t('leads.childTag', 'child')} />}
                     </Stack>
+                    {l.offerKind && OFFER_LABEL[l.offerKind] && (
+                      <Typography variant="caption" color="text.secondary">
+                        {t('leads.offerSeen', { offer: t(OFFER_LABEL[l.offerKind][0], OFFER_LABEL[l.offerKind][1]), defaultValue: 'offer: {{offer}}' })}
+                      </Typography>
+                    )}
                   </TableCell>
                   <TableCell>
                     <Stack>
+                      {l.contactChannel && (
+                        <Chip size="small" color="primary" variant="outlined" sx={{ alignSelf: 'flex-start', mb: 0.5 }}
+                          label={t('leads.prefers', { channel: t(CHANNEL_LABEL[l.contactChannel]?.[0] || '', CHANNEL_LABEL[l.contactChannel]?.[1] || l.contactChannel), defaultValue: 'prefers {{channel}}' })} />
+                      )}
                       {l.email && <Typography variant="body2">{l.email}</Typography>}
                       {l.phone && <Typography variant="body2" color="text.secondary">{l.phone}</Typography>}
                     </Stack>
